@@ -1,16 +1,58 @@
 export const progressExamples = [
   {
-    title: "Basic Progress",
-    description: "Simple horizontal progress bars for showing completion status.",
-    code: `import {  Progress  } from "harmony-react-ui";
+    title: "Milestone Tracking",
+    description: "Track multi-step progress with labels and percentages.",
+    code: `import { Progress } from "harmony-react-ui";
 
-<Progress value={75} label="Upload Progress" />
-<Progress value={45} variant="success" showValue />
-<Progress value={90} variant="danger" size="lg" />`,
+export default function Milestones() {
+  return (
+    <>
+      <Progress value={32} label="Discovery" showValue />
+      <Progress value={64} label="Design" variant="secondary" showValue />
+      <Progress value={88} label="Development" variant="success" showValue />
+    </>
+  );
+}`,
     examples: [
-      { value: 75, label: "Upload Progress", variant: "primary" as const },
-      { value: 45, variant: "success" as const, showValue: true },
-      { value: 90, variant: "danger" as const, size: "lg" as const },
+      { value: 32, label: "Discovery", variant: "primary" as const, showValue: true },
+      { value: 64, label: "Design", variant: "secondary" as const, showValue: true },
+      { value: 88, label: "Development", variant: "success" as const, showValue: true },
+    ]
+  },
+  {
+    title: "Striped States",
+    description: "Use striped bars for in-progress operations.",
+    code: `import { Progress } from "harmony-react-ui";
+
+export default function StripedExample() {
+  return (
+    <>
+      <Progress value={52} label="Syncing" variant="info" striped showValue />
+      <Progress value={18} label="Queue" variant="warning" striped showValue />
+    </>
+  );
+}`,
+    examples: [
+      { value: 52, label: "Syncing", variant: "info" as const, striped: true, showValue: true },
+      { value: 18, label: "Queue", variant: "warning" as const, striped: true, showValue: true },
+    ]
+  },
+  {
+    title: "Custom Max",
+    description: "Normalize progress against different totals.",
+    code: `import { Progress } from "harmony-react-ui";
+
+export default function CustomMax() {
+  return (
+    <>
+      <Progress value={120} max={200} label="Storage (120/200GB)" showValue />
+      <Progress value={28} max={40} label="Tasks (28/40)" variant="success" showValue />
+    </>
+  );
+}`,
+    examples: [
+      { value: 120, max: 200, label: "Storage (120/200GB)", variant: "primary" as const, showValue: true },
+      { value: 28, max: 40, label: "Tasks (28/40)", variant: "success" as const, showValue: true },
     ]
   }
 ];

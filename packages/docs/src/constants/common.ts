@@ -1,1 +1,1 @@
-export const HARMONY_VERSION = "v1.0.3";
+export const HARMONY_VERSION = "v1.0.4";

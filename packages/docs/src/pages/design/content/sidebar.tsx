@@ -9,9 +9,6 @@ import { SIDEBAR_NAVIGATION } from '../../../constants/sidebar.data';
 import { useState } from 'react'
 
 
-
-
-
 interface SidebarProps {
   isCollapsed: boolean;
   onToggle: () => void;
@@ -51,11 +48,11 @@ export default function Sidebar({ isCollapsed, onToggle }: SidebarProps) {
       <div className={`p-6 border-b border-neutral-100 relative ${isCollapsed ? 'flex flex-col items-center' : ''}`}>
         <div className="flex items-center gap-3 overflow-hidden">
           <div className="w-8 h-8 flex items-center justify-center shrink-0">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" className="w-8 h-8">
-              <rect x="0" y="0" width="24" height="24" rx="6" className="fill-neutral-900 dark:fill-neutral-50" />
-              <rect x="3" y="3" width="18" height="18" rx="2" className="stroke-neutral-50 dark:stroke-neutral-900" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round" />
-              <path d="M3 9h18" className="stroke-neutral-50 dark:stroke-neutral-900" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round" />
-              <path d="M9 21V9" className="stroke-neutral-50 dark:stroke-neutral-900" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" className="w-8 h-8">
+              <rect x="4" y="4" width="56" height="56" rx="16" className="fill-neutral-900 dark:fill-neutral-50" />
+              <rect x="18" y="16" width="8" height="32" rx="4" className="fill-neutral-50 dark:fill-neutral-900" />
+              <rect x="38" y="16" width="8" height="32" rx="4" className="fill-neutral-50 dark:fill-neutral-900" />
+              <rect x="18" y="28" width="28" height="8" rx="4" className="fill-neutral-50 dark:fill-neutral-900" />
             </svg>
           </div>
           {!isCollapsed && (

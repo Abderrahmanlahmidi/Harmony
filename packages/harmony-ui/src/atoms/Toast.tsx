@@ -9,6 +9,7 @@ interface Toast {
     id: number;
     message: string;
     type: ToastType;
+    duration: number;
 }
 
 interface ToastContextType {
@@ -22,41 +23,80 @@ interface ToastContextType {
 
 const ToastContext = createContext<ToastContextType | undefined>(undefined);
 
+const EASE_OUT = [0.16, 1, 0.3, 1] as const;
+
 const icons = {
-    error: <AlertCircle className="h-5 w-5 text-red-400" />,
-    success: <CheckCircle2 className="h-5 w-5 text-emerald-400" />,
-    warning: <AlertTriangle className="h-5 w-5 text-amber-400" />,
-    info: <Info className="h-5 w-5 text-blue-400" />,
+    error: <AlertCircle className="h-5 w-5 text-danger" />,
+    success: <CheckCircle2 className="h-5 w-5 text-success" />,
+    warning: <AlertTriangle className="h-5 w-5 text-warning" />,
+    info: <Info className="h-5 w-5 text-info" />,
 };
 
 const styles = {
-    error: "bg-red-950/20 border-red-800/30 text-red-200 backdrop-blur-md",
-    success: "bg-emerald-950/20 border-emerald-800/30 text-emerald-200 backdrop-blur-md",
-    warning: "bg-amber-950/20 border-amber-800/30 text-amber-200 backdrop-blur-md",
-    info: "bg-blue-950/20 border-blue-800/30 text-blue-200 backdrop-blur-md",
+    error: "border-danger/20",
+    success: "border-success/20",
+    warning: "border-warning/20",
+    info: "border-info/20",
 };
 
-const ToastMessage: React.FC<{ message: string; type: ToastType; onDismiss: () => void }> = ({ message, type, onDismiss }) => (
+const accents = {
+    error: "bg-danger",
+    success: "bg-success",
+    warning: "bg-warning",
+    info: "bg-info",
+};
+
+const iconShell = {
+    error: "bg-danger/10",
+    success: "bg-success/10",
+    warning: "bg-warning/10",
+    info: "bg-info/10",
+};
+
+const ToastMessage: React.FC<{ message: string; type: ToastType; duration: number; onDismiss: () => void }> = ({
+    message,
+    type,
+    duration,
+    onDismiss,
+}) => (
     <motion.div
-        initial={{ opacity: 0, x: 100, scale: 0.95 }}
-        animate={{ opacity: 1, x: 0, scale: 1 }}
-        exit={{ opacity: 0, x: 100, scale: 0.95 }}
-        transition={{ type: "spring", stiffness: 300, damping: 25 }}
+        layout
+        initial={{ opacity: 0, y: 16, scale: 0.98, filter: "blur(6px)" }}
+        animate={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
+        exit={{ opacity: 0, y: -12, scale: 0.98, filter: "blur(6px)" }}
+        transition={{ duration: 0.35, ease: EASE_OUT }}
         className={cn(
-            "flex items-center justify-between p-4 mb-2 rounded-xl border shadow-2xl min-w-[320px]",
+            "relative overflow-hidden rounded-2xl border bg-neutral-50/95 backdrop-blur-sm shadow-xl min-w-[320px] max-w-[420px]",
             styles[type]
         )}
     >
-        <div className="flex items-center gap-3">
-            {icons[type]}
-            <span className="text-sm font-semibold tracking-tight">{message}</span>
+        <div className="flex items-start gap-3 px-4 py-3">
+            <div className={cn("mt-0.5 h-9 w-9 rounded-xl flex items-center justify-center", iconShell[type])}>
+                {icons[type]}
+            </div>
+            <div className="flex-1">
+                <div className="text-sm font-semibold text-neutral-900">
+                    {type.charAt(0).toUpperCase() + type.slice(1)}
+                </div>
+                <div className="text-sm text-neutral-600 leading-relaxed">{message}</div>
+            </div>
+            <button
+                onClick={onDismiss}
+                className="text-neutral-400 hover:text-neutral-900 transition-colors p-1 rounded-lg hover:bg-neutral-200/60"
+                aria-label="Dismiss toast"
+            >
+                <X className="h-4 w-4" />
+            </button>
         </div>
-        <button
-            onClick={onDismiss}
-            className="text-white/40 hover:text-white transition-colors p-1 rounded-lg hover:bg-white/10"
-        >
-            <X className="h-4 w-4" />
-        </button>
+
+        {duration !== Infinity && duration > 0 && (
+            <motion.span
+                className={cn("absolute bottom-0 left-0 h-1", accents[type])}
+                initial={{ width: "100%" }}
+                animate={{ width: "0%" }}
+                transition={{ duration: duration / 1000, ease: EASE_OUT }}
+            />
+        )}
     </motion.div>
 );
 
@@ -69,7 +109,7 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
     const showToast = useCallback((message: string, type: ToastType = "info", duration = 4000) => {
         const id = Date.now();
-        setToasts((prev) => [...prev, { id, message, type }]);
+        setToasts((prev) => [...prev, { id, message, type, duration }]);
 
         if (duration !== Infinity) {
             setTimeout(() => removeToast(id), duration);
@@ -86,7 +126,7 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     return (
         <ToastContext.Provider value={{ toast }}>
             {children}
-            <div className="fixed top-24 right-6 z-[9999] w-80 space-y-3 pointer-events-none">
+            <div className="fixed top-24 right-6 z-[9999] w-96 space-y-3 pointer-events-none">
                 <div className="flex flex-col items-end pointer-events-auto">
                     <AnimatePresence mode="popLayout">
                         {toasts.map((t) => (
@@ -94,6 +134,7 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
                                 key={t.id}
                                 message={t.message}
                                 type={t.type}
+                                duration={t.duration}
                                 onDismiss={() => removeToast(t.id)}
                             />
                         ))}

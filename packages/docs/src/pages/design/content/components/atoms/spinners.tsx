@@ -1,23 +1,8 @@
-import { Loader2 } from 'lucide-react';
-
-import { Button } from "harmony-react-ui";
-import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "harmony-react-ui";
+import { Loader2 } from "lucide-react";
 import CodeBlock from "../CodeBlock";
-
-import {
-  spinnerExamples,
-  spinnerProps,
-  sizeDetails,
-  variantDetails,
-  thicknessDetails,
-  usageExamples
-} from "../../../../../constants/spinner.data";
-
-
-import { Spinner as SpinnerComponent } from "harmony-react-ui";
-import { PageHeader } from '../PageHeader';
+import { spinnerExamples, spinnerProps } from "../../../../../constants/spinner.data";
+import { PageHeader } from "../PageHeader";
 import { HARMONY_VERSION } from "../../../../../constants/common";
-
 
 export default function SpinnersPage() {
   return (
@@ -31,9 +16,10 @@ export default function SpinnersPage() {
         badgeVariant="primary"
       />
 
-      { }
       <section className="space-y-8">
-        <h2 className="text-2xl font-black text-neutral-900 italic uppercase border-b border-neutral-200 pb-2">Interactive Preview</h2>
+        <h2 className="text-2xl font-black text-neutral-900 italic uppercase border-b border-neutral-200 pb-2">
+          Interactive Preview
+        </h2>
 
         {spinnerExamples.map((example, index) => (
           <div key={index} className="space-y-6">
@@ -48,202 +34,10 @@ export default function SpinnersPage() {
         ))}
       </section>
 
-      { }
       <section className="space-y-6">
-        <h2 className="text-2xl font-black text-neutral-900 italic uppercase border-b border-neutral-200 pb-2">Size Specifications</h2>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
-          {sizeDetails.map((size, index) => (
-            <div key={index} className="p-4 border border-neutral-200 rounded-xl text-center">
-              <div className="flex flex-col items-center justify-center gap-3 mb-3">
-                <SpinnerComponent
-                  size={size.size as any}
-                  thickness="thick"
-                />
-                <div className="text-lg font-bold text-neutral-900">{size.size.toUpperCase()}</div>
-              </div>
-              <div className="space-y-2">
-                <div className="text-xs font-mono text-neutral-500">{size.dimensions}</div>
-                <div className="text-xs text-neutral-600">{size.usage}</div>
-                <code className="text-xs font-mono bg-neutral-100 p-1 rounded-lg block">
-                  {size.classes}
-                </code>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      { }
-      <section className="space-y-6">
-        <h2 className="text-2xl font-black text-neutral-900 italic uppercase border-b border-neutral-200 pb-2">Color Variants</h2>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-          {variantDetails.map((variant, index) => (
-            <div key={index} className="p-4 border border-neutral-200 rounded-xl">
-              <div className="flex items-center gap-3 mb-3">
-                <SpinnerComponent
-                  variant={variant.variant as any}
-                  size="lg"
-                  thickness="thick"
-                />
-                <div>
-                  <div className="font-semibold text-neutral-900 capitalize">{variant.variant}</div>
-                  <div className="text-xs text-neutral-500">{variant.semantic}</div>
-                </div>
-              </div>
-              <div className="space-y-2">
-                <div>
-                  <div className="text-xs font-semibold text-neutral-900 mb-1">CSS Classes:</div>
-                  <code className="text-xs font-mono bg-neutral-100 p-1.5 rounded-lg block">
-                    {variant.classes}
-                  </code>
-                </div>
-                <div>
-                  <div className="text-xs font-semibold text-neutral-900 mb-1">Usage:</div>
-                  <p className="text-xs text-neutral-600">{variant.usage}</p>
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      { }
-      <section className="space-y-6">
-        <h2 className="text-2xl font-black text-neutral-900 italic uppercase border-b border-neutral-200 pb-2">Thickness Options</h2>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {thicknessDetails.map((thickness, index) => (
-            <div key={index} className="p-6 border border-neutral-200 rounded-2xl">
-              <div className="flex items-center justify-between mb-4">
-                <SpinnerComponent
-                  thickness={thickness.thickness as any}
-                  size="xl"
-                />
-                <div className="text-lg font-bold text-neutral-900 capitalize">{thickness.thickness}</div>
-              </div>
-              <div className="space-y-3">
-                <div>
-                  <div className="text-sm font-semibold text-neutral-900 mb-1">CSS Classes:</div>
-                  <code className="text-xs font-mono bg-neutral-100 p-2 rounded-lg block">
-                    {thickness.classes}
-                  </code>
-                </div>
-                <div>
-                  <div className="text-sm font-semibold text-neutral-900 mb-1">Visual:</div>
-                  <p className="text-sm text-neutral-600">{thickness.visual}</p>
-                </div>
-                <div>
-                  <div className="text-sm font-semibold text-neutral-900 mb-1">Usage:</div>
-                  <p className="text-sm text-neutral-600">{thickness.usage}</p>
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      { }
-      <section className="space-y-6">
-        <h2 className="text-2xl font-black text-neutral-900 italic uppercase border-b border-neutral-200 pb-2">Common Use Cases</h2>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {usageExamples.map((usage, index) => (
-            <div key={index} className="p-4 border border-neutral-200 rounded-xl hover:bg-neutral-50 transition-colors">
-              <div className="flex items-center gap-2 mb-3">
-                <SpinnerComponent size="sm" thickness="thick" />
-                <div className="font-semibold text-neutral-900">{usage.title}</div>
-              </div>
-              <div className="space-y-2">
-                <div className="text-sm">
-                  <span className="font-medium text-neutral-700">Context:</span> {usage.context}
-                </div>
-                <div className="text-sm">
-                  <span className="font-medium text-neutral-700">Duration:</span> {usage.duration}
-                </div>
-                <div className="text-sm">
-                  <span className="font-medium text-neutral-700">Placement:</span> {usage.placement}
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      { }
-      <section className="space-y-6">
-        <h2 className="text-2xl font-black text-neutral-900 italic uppercase border-b border-neutral-200 pb-2">Real World Examples</h2>
-
-        <div className="space-y-4">
-          <div className="p-6 border border-neutral-200 rounded-2xl">
-            <div className="flex items-center justify-between mb-4">
-              <div className="font-semibold text-neutral-900">Dashboard Loading</div>
-              <div className="text-sm text-neutral-500">Showing multiple loading states</div>
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <Card>
-                <CardHeader>
-                  <CardTitle className="text-base text-neutral-900">User Stats</CardTitle>
-                  <CardDescription>Loading analytics</CardDescription>
-                </CardHeader>
-                <CardContent className="h-32 flex items-center justify-center">
-                  <SpinnerComponent size="lg" thickness="thick" />
-                </CardContent>
-              </Card>
-              <Card>
-                <CardHeader>
-                  <CardTitle className="text-base text-neutral-900">Recent Activity</CardTitle>
-                  <CardDescription>Fetching data</CardDescription>
-                </CardHeader>
-                <CardContent className="h-32 flex items-center justify-center">
-                  <SpinnerComponent size="lg" variant="secondary" thickness="thick" />
-                </CardContent>
-              </Card>
-              <Card>
-                <CardHeader>
-                  <CardTitle className="text-base text-neutral-900">Notifications</CardTitle>
-                  <CardDescription>Syncing messages</CardDescription>
-                </CardHeader>
-                <CardContent className="h-32 flex items-center justify-center">
-                  <SpinnerComponent size="lg" variant="current" thickness="thick" />
-                </CardContent>
-              </Card>
-            </div>
-          </div>
-
-          <div className="p-6 border border-neutral-200 rounded-2xl">
-            <div className="flex items-center justify-between mb-4">
-              <div className="font-semibold text-neutral-900">Form Submission</div>
-              <div className="text-sm text-neutral-500">Showing inline and overlay loading</div>
-            </div>
-            <div className="space-y-4">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div className="space-y-3">
-                  <div className="h-4 w-3/4 bg-neutral-100 rounded animate-pulse" />
-                  <div className="h-10 w-full border border-neutral-200 rounded-lg" />
-                </div>
-                <div className="space-y-3">
-                  <div className="h-4 w-2/3 bg-neutral-100 rounded animate-pulse" />
-                  <div className="h-10 w-full border border-neutral-200 rounded-lg" />
-                </div>
-              </div>
-              <div className="flex gap-4">
-                <Button isLoading className="min-w-[120px]">
-                  Save Changes
-                </Button>
-                <Button variant="outline" className="min-w-[120px]">
-                  Cancel
-                </Button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      { }
-      <section className="space-y-6">
-        <h2 className="text-2xl font-black text-neutral-900 italic uppercase border-b border-neutral-200 pb-2">Props Reference</h2>
+        <h2 className="text-2xl font-black text-neutral-900 italic uppercase border-b border-neutral-200 pb-2">
+          Props Reference
+        </h2>
 
         <div className="overflow-x-auto rounded-xl border border-neutral-200">
           <table className="w-full">
@@ -268,7 +62,6 @@ export default function SpinnersPage() {
           </table>
         </div>
       </section>
-
     </div>
   );
 }

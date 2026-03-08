@@ -1,9 +1,12 @@
 import { RouterProvider } from "react-router-dom";
+import { ToastProvider } from "harmony-react-ui";
 import { router } from "./router/router";
 
 function App() {
   return (
-    <RouterProvider router={router} />
+    <ToastProvider>
+      <RouterProvider router={router} />
+    </ToastProvider>
   );
 }
 

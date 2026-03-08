@@ -2,12 +2,8 @@ import { AlertTriangle } from "lucide-react";
 import CodeBlock from "../CodeBlock";
 import {
   alertExamples,
-  alertProps,
-  variantDetails,
-  layoutDetails,
-  usageExamples
+  alertProps
 } from "../../../../../constants/alert.data";
-import { Alert as AlertComponent, Badge } from "harmony-react-ui";
 import { PageHeader } from "../PageHeader";
 import { HARMONY_VERSION } from "../../../../../constants/common";
 
@@ -37,91 +33,6 @@ export default function AlertsPage() {
             </CodeBlock>
           </div>
         ))}
-      </section>
-
-      <section className="space-y-6">
-        <h2 className="text-2xl font-black text-neutral-900 italic uppercase border-b border-neutral-200 pb-2">Variant Specifications</h2>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {variantDetails.map((variant, index) => (
-            <div key={index} className="p-6 border border-neutral-200 rounded-2xl space-y-4">
-              <div className="flex items-center justify-between">
-                <Badge variant={variant.variant as any} size="sm" className="uppercase font-black tracking-widest">
-                  {variant.variant}
-                </Badge>
-                <div className="flex items-center gap-2 text-neutral-400">
-                  <variant.defaultIcon size={16} />
-                  <span className="text-xs font-mono">{variant.icon}</span>
-                </div>
-              </div>
-
-              <AlertComponent variant={variant.variant as any}>
-                This is a <span className="font-bold">{variant.variant}</span> alert used for {variant.semantic.toLowerCase()}.
-              </AlertComponent>
-
-              <div className="space-y-2 pt-2">
-                <div className="text-xs font-bold text-neutral-400 uppercase tracking-tighter">Usage Context</div>
-                <p className="text-sm text-neutral-600 leading-relaxed font-medium">
-                  {variant.semantic}
-                </p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section className="space-y-6">
-        <h2 className="text-2xl font-black text-neutral-900 italic uppercase border-b border-neutral-200 pb-2">Layout Options</h2>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {layoutDetails.map((layout, index) => (
-            <div key={index} className="p-6 border border-neutral-200 rounded-2xl space-y-4">
-              <div className="flex items-center justify-between">
-                <Badge variant="neutral" size="sm" className="uppercase font-black tracking-widest">
-                  {layout.layout}
-                </Badge>
-                <span className="text-xs font-mono text-neutral-400">{layout.padding}</span>
-              </div>
-
-              <div className="min-h-[80px] flex items-center">
-                <AlertComponent layout={layout.layout as any} variant="info">
-                  {layout.layout === 'pill' ? 'New update available' : 'A new software update is available for your system. Please review the changes.'}
-                </AlertComponent>
-              </div>
-
-              <div className="space-y-2 pt-2">
-                <div className="text-xs font-bold text-neutral-400 uppercase tracking-tighter">Recommendation</div>
-                <p className="text-sm text-neutral-600 leading-relaxed font-medium">
-                  {layout.usage}
-                </p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section className="space-y-6">
-        <h2 className="text-2xl font-black text-neutral-900 italic uppercase border-b border-neutral-200 pb-2">Common Examples</h2>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {usageExamples.map((usage, index) => (
-            <div key={index} className="p-5 border border-neutral-200 rounded-2xl hover:bg-neutral-50/50 transition-all group">
-              <div className="flex items-center justify-between mb-4">
-                <div className="text-sm font-bold text-neutral-900">{usage.title}</div>
-                <Badge variant={usage.variant as any} size="sm" className="scale-75 origin-right">
-                  {usage.layout}
-                </Badge>
-              </div>
-              <AlertComponent
-                variant={usage.variant as any}
-                layout={usage.layout as any}
-                onClose={usage.dismissible ? () => { } : undefined}
-              >
-                {usage.message}
-              </AlertComponent>
-            </div>
-          ))}
-        </div>
       </section>
 
       <section className="space-y-6">

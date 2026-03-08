@@ -1,100 +1,200 @@
-import { Palette, Zap, Code, Shield } from 'lucide-react'
+import { useNavigate } from "react-router-dom";
+import {
+  Badge,
+  Button,
+  Card,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "harmony-react-ui";
+import { PageHeader } from "../components/PageHeader";
+import { HARMONY_VERSION } from "../../../../constants/common";
+import {
+  ArrowRight,
+  BookOpen,
+  Code,
+  Layers,
+  Palette,
+  Shield,
+  Zap,
+} from "lucide-react";
+
+const highlights = [
+  {
+    title: "Design Tokens",
+    description:
+      "A unified palette, spacing scale, and typography system that keeps every screen consistent.",
+    icon: <Palette className="w-5 h-5 text-primary" />,
+  },
+  {
+    title: "Performance",
+    description:
+      "Lean components and optimized interactions designed for modern frameworks and fast builds.",
+    icon: <Zap className="w-5 h-5 text-secondary" />,
+  },
+  {
+    title: "Accessibility",
+    description:
+      "Keyboard-first patterns, focus states, and WCAG-friendly contrast baked in by default.",
+    icon: <Shield className="w-5 h-5 text-amber-500" />,
+  },
+];
+
+const principles = [
+  {
+    name: "Clarity",
+    description: "Make interfaces readable at a glance and reduce cognitive load.",
+    tone: "text-primary",
+  },
+  {
+    name: "Efficiency",
+    description: "Minimize friction so users can accomplish tasks faster.",
+    tone: "text-secondary",
+  },
+  {
+    name: "Consistency",
+    description: "Keep a unified look and feel across every surface and flow.",
+    tone: "text-neutral-900",
+  },
+];
+
+const nextSteps = [
+  {
+    title: "Quickstart Guide",
+    description: "Install the package and ship your first layout in minutes.",
+    icon: <BookOpen className="w-5 h-5 text-primary" />,
+    path: "/system/usage",
+  },
+  {
+    title: "Component Library",
+    description: "Explore production-ready UI building blocks.",
+    icon: <Layers className="w-5 h-5 text-secondary" />,
+    path: "/system/buttons",
+  },
+  {
+    title: "Usage Patterns",
+    description: "Learn composition, theming, and best practices.",
+    icon: <Code className="w-5 h-5 text-neutral-700" />,
+    path: "/system/usage",
+  },
+];
 
 export default function Introduction() {
-    return (
-        <div className="space-y-12 pb-20">
-            <header className="space-y-4">
-                <h1 className="text-4xl font-bold text-neutral-900 tracking-tight">Introduction</h1>
-                <p className="text-xl text-neutral-600 max-w-2xl">
-                    Welcome to the Harmony Design System. A collection of reusable components, guided by clear standards, that can be assembled together to build any number of applications.
-                </p>
-            </header>
+  const navigate = useNavigate();
 
-            <section className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div className="p-6 bg-white dark:bg-neutral-100 rounded-2xl border border-neutral-200">
-                    <div className="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center">
-                        <Palette className="w-5 h-5 text-primary" />
-                    </div>
-                    <h3 className="text-lg font-semibold text-neutral-900">Design Tokens</h3>
-                    <p className="text-neutral-600 text-sm">
-                        Our system is built on top of a robust set of design tokens, ensuring consistency across colors, typography, and spacing.
-                    </p>
-                </div>
+  return (
+    <div className="space-y-16 max-w-6xl mx-auto p-12 pb-40">
+      { }
+      <PageHeader
+        category="Documentation"
+        title="Introduction"
+        description="Harmony is a modern UI system built for consistent, accessible, and scalable product experiences."
+        version={HARMONY_VERSION}
+        badgeVariant="primary"
+      />
 
-                <div className="p-6 bg-white dark:bg-neutral-100 rounded-2xl border border-neutral-200 space-y-4">
-                    <div className="w-10 h-10 bg-secondary/10 rounded-lg flex items-center justify-center">
-                        <Zap className="w-5 h-5 text-secondary" />
-                    </div>
-                    <h3 className="text-lg font-semibold text-neutral-900">Performance</h3>
-                    <p className="text-neutral-600 text-sm">
-                        Every component is optimized for performance, ensuring minimal bundle size and smooth interactions.
-                    </p>
-                </div>
+      { }
+      <section className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {highlights.map((item) => (
+          <Card key={item.title} hoverable className="h-full">
+            <CardHeader className="space-y-4">
+              <div className="w-11 h-11 rounded-2xl bg-neutral-100 flex items-center justify-center">
+                {item.icon}
+              </div>
+              <div className="space-y-2">
+                <CardTitle className="text-lg">{item.title}</CardTitle>
+                <CardDescription>{item.description}</CardDescription>
+              </div>
+            </CardHeader>
+          </Card>
+        ))}
+      </section>
 
-                <div className="p-6 bg-white dark:bg-neutral-100 rounded-2xl border border-neutral-200 space-y-4">
-                    <div className="w-10 h-10 bg-amber-50 rounded-lg flex items-center justify-center">
-                        <Shield className="w-5 h-5 text-amber-500" />
-                    </div>
-                    <h3 className="text-lg font-semibold text-neutral-900">Accessibility</h3>
-                    <p className="text-neutral-600 text-sm">
-                        Built with accessibility in mind, following WCAG standards to ensure your application is inclusive to everyone.
-                    </p>
-                </div>
-
-                <div className="p-6 bg-white dark:bg-neutral-100 rounded-2xl border border-neutral-200 space-y-4">
-                    <div className="w-10 h-10 bg-neutral-100 rounded-lg flex items-center justify-center">
-                        <Code className="w-5 h-5 text-neutral-900" />
-                    </div>
-                    <h3 className="text-lg font-semibold text-neutral-900">Developer Experience</h3>
-                    <p className="text-neutral-600 text-sm">
-                        Typed with TypeScript and easy to integrate into any React project with minimal setup.
-                    </p>
-                </div>
-            </section>
-
-            <section className="space-y-6">
-                <h2 className="text-2xl font-semibold text-neutral-900">Guiding Principles</h2>
-                <p className="text-neutral-600">
-                    The Harmony Design System is grounded in three core principles that guide our decision-making and component architecture:
-                </p>
-
-                <div className="overflow-hidden rounded-xl border border-neutral-200">
-                    <table className="w-full text-left border-collapse">
-                        <thead>
-                            <tr className="bg-neutral-50 dark:bg-neutral-100/50 border-b border-neutral-200">
-                                <th className="px-6 py-4 text-sm font-bold text-neutral-900 w-1/4">Principle</th>
-                                <th className="px-6 py-4 text-sm font-bold text-neutral-900">Description</th>
-                            </tr>
-                        </thead>
-                        <tbody className="divide-y divide-neutral-100">
-                            <tr>
-                                <td className="px-6 py-4">
-                                    <span className="font-bold text-primary">Clarity</span>
-                                </td>
-                                <td className="px-6 py-4">
-                                    <p className="text-sm text-neutral-600">Interfaces should be clear and easy to understand at a glance, reducing cognitive load for users.</p>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td className="px-6 py-4">
-                                    <span className="font-bold text-secondary">Efficiency</span>
-                                </td>
-                                <td className="px-6 py-4">
-                                    <p className="text-sm text-neutral-600">Minimize friction and let users achieve their goals faster through intuitive patterns and optimized interactions.</p>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td className="px-6 py-4">
-                                    <span className="font-bold text-neutral-900">Consistency</span>
-                                </td>
-                                <td className="px-6 py-4">
-                                    <p className="text-sm text-neutral-600">Maintain a unified look and feel across all touchpoints, building trust and familiarity throughout the application.</p>
-                                </td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </section>
+      { }
+      <section className="space-y-6">
+        <h2 className="text-2xl font-black text-neutral-900 italic uppercase border-b border-neutral-200 pb-2">
+          Guiding Principles
+        </h2>
+        <div className="overflow-x-auto rounded-xl border border-neutral-200">
+          <table className="w-full text-left border-collapse">
+            <thead>
+              <tr className="bg-neutral-50 border-b border-neutral-200">
+                <th className="px-6 py-4 text-sm font-bold text-neutral-900 w-1/4">
+                  Principle
+                </th>
+                <th className="px-6 py-4 text-sm font-bold text-neutral-900">
+                  Description
+                </th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-neutral-100">
+              {principles.map((row) => (
+                <tr key={row.name}>
+                  <td className="px-6 py-4">
+                    <span className={`font-bold ${row.tone}`}>{row.name}</span>
+                  </td>
+                  <td className="px-6 py-4">
+                    <p className="text-sm text-neutral-600">{row.description}</p>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
-    )
+      </section>
+
+      { }
+      <section className="space-y-8">
+        <div className="flex items-center justify-between gap-6 border-b border-neutral-200 pb-2 flex-wrap">
+          <h2 className="text-2xl font-black text-neutral-900 italic uppercase">
+            Next Steps
+          </h2>
+          <Badge variant="outline" className="rounded-full">
+            Start Building
+          </Badge>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {nextSteps.map((step) => (
+            <Card
+              key={step.title}
+              hoverable
+              className="cursor-pointer"
+              onClick={() => navigate(step.path)}
+            >
+              <CardHeader className="space-y-4">
+                <div className="w-11 h-11 rounded-2xl bg-neutral-100 flex items-center justify-center">
+                  {step.icon}
+                </div>
+                <div className="space-y-2">
+                  <CardTitle className="text-lg">{step.title}</CardTitle>
+                  <CardDescription>{step.description}</CardDescription>
+                </div>
+              </CardHeader>
+            </Card>
+          ))}
+        </div>
+
+        <div className="flex flex-col sm:flex-row gap-4">
+          <Button
+            variant="primary"
+            size="lg"
+            className="rounded-2xl"
+            rightIcon={<ArrowRight size={20} />}
+            onClick={() => navigate("/system/usage")}
+          >
+            Open Quickstart
+          </Button>
+          <Button
+            variant="outline"
+            size="lg"
+            className="rounded-2xl"
+            onClick={() => navigate("/system/buttons")}
+          >
+            Browse Components
+          </Button>
+        </div>
+      </section>
+    </div>
+  );
 }

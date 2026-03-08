@@ -3,14 +3,8 @@ import { MousePointer } from 'lucide-react';
 import CodeBlock from '../CodeBlock.tsx';
 import {
   buttonExamples,
-  buttonProps,
-  variantDetails,
-  sizeDetails
+  buttonProps
 } from '../../../../../constants/buttons.data.tsx';
-import { Badge } from "harmony-react-ui";
-
-
-import { Button as ButtonComponent } from "harmony-react-ui";
 import { PageHeader } from '../PageHeader.tsx';
 import { HARMONY_VERSION } from "../../../../../constants/common";
 
@@ -42,36 +36,6 @@ export default function ButtonsPage() {
             </CodeBlock>
           </div>
         ))}
-      </section>
-
-      { }
-      <section className="space-y-6">
-        <h2 className="text-2xl font-black text-neutral-900 italic uppercase border-b border-neutral-200 pb-2">Size Specifications</h2>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {sizeDetails.map((size, index) => (
-            <div key={index} className="p-6 border border-neutral-200 rounded-2xl">
-              <div className="flex items-center justify-between mb-4">
-                <ButtonComponent size={size.size as any}>
-                  {size.size.toUpperCase()}
-                </ButtonComponent>
-                <div className="text-sm font-mono text-neutral-500">{size.padding}</div>
-              </div>
-              <div className="space-y-3">
-                <div>
-                  <div className="text-sm font-semibold text-neutral-900 mb-1">CSS Classes:</div>
-                  <code className="text-xs font-mono bg-neutral-100 p-2 rounded-lg block">
-                    {size.classes}
-                  </code>
-                </div>
-                <div>
-                  <div className="text-sm font-semibold text-neutral-900 mb-1">Usage:</div>
-                  <p className="text-sm text-neutral-600">{size.usage}</p>
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
       </section>
 
       { }

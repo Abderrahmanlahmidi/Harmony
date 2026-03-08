@@ -28,5 +28,8 @@
     "repository": {
         "type": "git",
         "url": "https://github.com/Abderrahmanlahmidi/Harmony"
+    },
+    "dependencies": {
+        "harmony-react-ui": "^1.0.3"
     }
 }
